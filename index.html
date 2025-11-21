@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ROUNDHOUSE — First Person Shoot (Comic Edition)</title>
+  <meta name="description" content="ROUNDHOUSE — A fast, comic-styled First Person Shooter. Download demo and explore levels, weapons and co-op chaos." />
+  <style>
+    /* -------------------------
+       Variables & base reset
+       ------------------------- */
+    :root{
+      --bg1: #fff5e6;
+      --bg2: #ffe6f0;
+      --ink: #1a1a1a;
+      --accent: #ff2d95;
+      --accent2: #00d1ff;
+      --panel: #fff;
+      --shadow: rgba(0,0,0,0.18);
+      --comic-thickness: 5px;
+      --max-width: 1100px;
+      --comic-font: "Comic Sans MS", "Comic Sans", "Segoe UI", "Helvetica", "Arial", sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--comic-font);
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 5% 10%, rgba(255,45,149,0.06), transparent 10%),
+        radial-gradient(1000px 500px at 95% 90%, rgba(0,209,255,0.05), transparent 10%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:2rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* -------------------------
+       Card / container
+       ------------------------- */
+    .card{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, #fff 0%, #fffefc 100%);
+      border-radius:18px;
+      padding:1.25rem;
+      box-shadow: 0 18px 30px var(--shadow);
+      border: var(--comic-thickness) solid var(--ink);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* halftone comic corner */
+    .halftone{
+      position:absolute;
+      right:-40px;
+      top:-40px;
+      width:260px;
+      height:260px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,0,0,0.06) 0 4px, transparent 6px),
+        radial-gradient(circle at 60% 40%, rgba(0,0,0,0.04) 0 3px, transparent 5px);
+      opacity:0.8;
+      transform:rotate(18deg);
+      filter:grayscale(10%);
+      mix-blend-mode: multiply;
+      border-radius:10px;
+    }
+
+    header{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      margin-bottom:0.75rem;
+    }
+
+    .logo{
+      flex:0 0 96px;
+      height:96px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(45deg,var(--accent),var(--accent2));
+      color:white;
+      font-weight:900;
+      font-size:20px;
+      width:96px;
+      border-radius:14px;
+      border:6px solid var(--ink);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      text-align:center;
+      line-height:1;
+    }
+
+    .title-meta{
+      flex:1;
+    }
+
+    h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:1px;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.06);
+    }
+
+    .sub{
+      margin-top:6px;
+      font-size:13px;
+      color:#333;
+      opacity:0.9;
+    }
+
+    /* -------------------------
+       Layout main
+       ------------------------- */
+    .main{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:1rem;
+      align-items:start;
+    }
+
+    /* left column: description + features */
+    .hero{
+      background: linear-gradient(180deg,#fff 0%, #fff8f0 100%);
+      border-radius:12px;
+      padding:1rem;
+      border:4px solid var(--ink);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .splash{
+      height:220px;
+      border-radius:8px;
+      border:4px solid var(--ink);
+      background:
+        repeating-linear-gradient(135deg, rgba(0,0,0,0.02) 0 6px, transparent 6px 12px),
+        linear-gradient(120deg, #ffd9eb, #e0f8ff);
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-start;
+      padding:1rem;
+      position:relative;
+      overflow:hidden;
+      margin-bottom:0.9rem;
+    }
+
+    /* fake weapon + crosshair comic illustration using pure CSS */
+    .gun{
+      width:48%;
+      min-width:180px;
+      height:100%;
+      background:linear-gradient(90deg,#2b2b2b 0 20%, #444 20% 40%, #2b2b2b 40% 100%);
+      border-radius:8px 0 0 8px;
+      transform:skewX(-8deg);
+      border:6px solid var(--ink);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      margin-right:1rem;
+    }
+
+    .splash .caption{
+      position:absolute;
+      top:12px;
+      right:12px;
+      font-weight:800;
+      background: linear-gradient(90deg,#fff,#ffeef8);
+      padding:0.35rem 0.6rem;
+      border-radius:8px;
+      border:4px solid var(--ink);
+      text-transform:uppercase;
+      font-size:12px;
+    }
+
+    .desc{
+      font-size:15px;
+      line-height:1.45;
+      color:#222;
+    }
+
+    .features{
+      display:flex;
+      gap:0.5rem;
+      margin-top:0.9rem;
+      flex-wrap:wrap;
+    }
+
+    .feature{
+      flex:0 0 48%;
+      background: linear-gradient(180deg,#fffdf6,#fff8f2);
+      border-radius:10px;
+      padding:0.6rem;
+      border:3px solid var(--ink);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+      font-size:13px;
+      font-weight:700;
+      text-transform:uppercase;
+    }
+
+    /* right column: download + specs */
+    aside{
+      position:relative;
+    }
+
+    .download-card{
+      border-radius:12px;
+      padding:1rem;
+      border:6px solid var(--ink);
+      text-align:center;
+      background: linear-gradient(180deg,#fff 0%, #fffaf6 100%);
+    }
+
+    .big-btn{
+      display:inline-block;
+      margin-top:0.6rem;
+      padding:0.9rem 1.2rem;
+      font-size:16px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:0.6px;
+      border-radius:12px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color:white;
+      border:6px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+      text-decoration:none;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+      display:inline-flex;
+      align-items:center;
+      gap:0.6rem;
+    }
+
+    .big-btn:active{ transform:translateY(2px) }
+    .big-btn:hover{
+      transform:translateY(-6px) rotate(-1deg);
+      box-shadow: 0 20px 36px rgba(0,0,0,0.22);
+    }
+
+    .specs{
+      margin-top:1rem;
+      text-align:left;
+      border-top:3px dashed rgba(0,0,0,0.06);
+      padding-top:0.8rem;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .specs b{display:inline-block; width:120px;}
+
+    /* Footer / comic speech bubble */
+    .note{
+      margin-top:1.1rem;
+      background: #fff9f3;
+      border-radius:12px;
+      padding:0.75rem;
+      border:4px solid var(--ink);
+      position:relative;
+      font-weight:700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .bubble{
+      position:absolute;
+      left:-24px;
+      bottom:-34px;
+      width:0;height:0;
+      border-top:20px solid #fff9f3;
+      border-left:18px solid transparent;
+      border-right:18px solid transparent;
+      border-bottom:0;
+      transform:rotate(-10deg);
+      border-left-width:14px;
+      border-right-width:14px;
+      border-top-width:18px;
+      border-top-color:#fff9f3;
+      outline:4px solid var(--ink);
+      outline-offset: -6px;
+      z-index:2;
+    }
+
+    /* small responsive */
+    @media (max-width:900px){
+      .main{ grid-template-columns: 1fr; }
+      aside{ order: -1; }
+      .splash{ height:160px; }
+      .logo{ width:80px; height:80px; font-size:16px}
+    }
+
+    /* final comic-ish text outlines */
+    h1, .feature, .specs, .desc {
+      text-shadow:
+        2px 2px 0 #fff,
+        -2px 2px 0 #fff,
+        2px -2px 0 #fff,
+        -2px -2px 0 #fff,
+        3px 3px 0 rgba(0,0,0,0.06);
+    }
+
+    /* small accent badge */
+    .badge{
+      display:inline-block;
+      padding:0.25rem 0.5rem;
+      border-radius:8px;
+      font-weight:900;
+      border:4px solid var(--ink);
+      background: linear-gradient(90deg,#fff,#fff6f7);
+      font-size:12px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="game-title">
+    <div class="halftone" aria-hidden="true"></div>
+
+    <header>
+      <div class="logo" aria-hidden="true">RNDHSE</div>
+      <div class="title-meta">
+        <h1 id="game-title">ROUNDHOUSE — First Person Shoot</h1>
+        <div class="sub">Velocidad, caos y humor gráfico. Campañas, modo arena y coop local.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+        <div class="badge" aria-hidden="true">Demo v0.9</div>
+        <div style="font-size:12px;color:#222;opacity:0.9">PC • Windows & Linux</div>
+      </div>
+    </header>
+
+    <div class="main">
+      <section class="hero" aria-label="Descripción del juego">
+        <div class="splash" role="img" aria-label="Imagen estilo comic del juego">
+            <video src="videoTeaser.mp4" width="400px" controls>
+
+    </video>
+        </div>
+
+        <p class="desc">
+          ROUNDHOUSE es un shooter en primera persona con estética cómic: colores saturados, líneas gruesas,
+          humor directo y acción rápida. Corre, salta, dispara y usa gadgets extraños en niveles diseñados
+          para derramar adrenalina (y tinta). Ideal para partidas breves y sesiones cooperativas.
+        </p>
+
+        <div class="features" aria-hidden="false">
+          <div class="feature">Campaña corta y contundente</div>
+          <div class="feature">Modo Arena — puntuaciones online</div>
+          <div class="feature">Co-op local hasta 4 jugadores</div>
+          <div class="feature">Armas locas y power-ups</div>
+        </div>
+
+        <div class="note" aria-hidden="false">
+          <strong>Tip:</strong> Mira los power-ups — algunos invierten los controles por unos segundos. ¡Gira y
+          ríe!
+          <div class="bubble" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="download-card" aria-label="Descargar el juego">
+          <div style="font-size:14px;font-weight:900">Descarga ROUNDHOUSE</div>
+          <div style="font-size:12px;margin-top:6px;color:#333">Tamaño aproximado: 320 MB (demo)</div>
+
+          <!-- Download anchor: replace href with real file path. The download attribute hints the browser. -->
+          <a class="big-btn" href="https://drive.google.com/drive/folders/1eA0t4zxoT-Mo3sojAcn7C82BAbztuHpb"aria-label="Descargar ROUNDHOUSE demo">
+            ⤓ Descargar demo
+          </a>
+
+          <div class="specs" aria-hidden="false">
+            <div><b>Sistema:</b> Windows 10+ / Linux (64-bit)</div>
+            <div><b>Requisitos:</b> CPU 2.5GHz, 8GB RAM, GPU 2GB</div>
+            <div><b>Género:</b> FPS • Acción • Humor</div>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="download-card" style="padding:0.75rem;margin-top:0.8rem;">
+          <div style="font-weight:900;margin-bottom:8px">Screenshots (comic style)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+           <iframe allowfullscreen="allowfullscreen" allow="clipboard-write" scrolling="no" class="fp-iframe" style="border: 1px solid lightgray; width: 100%; height: 400px;" src="https://heyzine.com/flip-book/fcdbd203f8.html"></iframe>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</body>
+</html>
